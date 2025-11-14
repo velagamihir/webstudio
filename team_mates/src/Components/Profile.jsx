@@ -1,52 +1,68 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+
 const Profile = () => {
   const [profileData, setProfileData] = useState([]);
+
   const fetchProfiles = async () => {
     try {
       const data = await axios.get("http://localhost:5000/profiles");
       setProfileData(data.data.data);
     } catch (err) {
       const message =
-        err.response.data.message || err.message || "Unknown Error";
+        err.response?.data?.message || err.message || "Unknown Error";
       alert(`Alert: ${message}`);
     }
   };
+
   useEffect(() => {
     fetchProfiles();
   }, []);
+
   return (
-    <div className="h-dvh w-dvw bg-[#F5F7FA]">
-      <nav className="bg-[#0A2342] flex justify-center h-8 align-center">
-        <p className="text-white">Profiles</p>
+    <div className="min-h-screen w-full bg-[#F5F7FA] px-10 py-6">
+      {/* NAVBAR */}
+      <nav className="bg-[#0A2342] h-14 flex items-center px-6 shadow-md rounded-xl mb-10">
+        <h1 className="text-white text-lg font-semibold tracking-wide">
+          Profiles
+        </h1>
       </nav>
-      <div className="grid grid-cols-3 gap-16 ms-5 mt-5">
+
+      {/* GRID */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
         {profileData.map((data, index) => (
-          <div className="hover:scale-102 transition-all duration-700">
+          <div
+            key={index}
+            className="hover:scale-[1.03] hover:border-[#0A2342] border-transparent border-2 transition-all duration-500 rounded-xl"
+          >
             <a
               href={`./pics/${data.photoname}`}
-              className="group relative block bg-black"
               target="_blank"
+              className="group relative block rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all"
             >
+              {/* Image */}
               <img
                 alt=""
                 src={`./pics/${data.photoname}`}
-                class="absolute inset-0 h-full w-full object-cover opacity-75 transition-opacity group-hover:opacity-50 "
+                className="absolute inset-0 h-full w-full object-cover opacity-80 group-hover:opacity-50 transition-all"
               />
 
-              <div class="relative p-4 sm:p-6 lg:p-8">
-                <p class="text-sm font-medium tracking-widest text-pink-500 uppercase">
+              {/* Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/30 to-black/80"></div>
+
+              {/* Content */}
+              <div className="relative p-6">
+                <p className="text-sm font-medium tracking-widest text-pink-400 uppercase">
                   {data.designation}
                 </p>
 
-                <p class="text-xl font-bold text-white sm:text-2xl">
+                <p className="text-xl font-bold text-white sm:text-2xl transition-all duration-500 group-hover:translate-y-1">
                   {data.name}
                 </p>
 
-                <div class="mt-32 sm:mt-48 lg:mt-64">
-                  <div class="translate-y-8 transform opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100">
-                    <p class="text-sm text-white"></p>
-                  </div>
+                {/* Reveal Content */}
+                <div className="mt-40 opacity-0 translate-y-6 transition-all duration-700 group-hover:opacity-100 group-hover:translate-y-0">
+                  <p className="text-sm text-gray-200">{data.qualification}</p>
                 </div>
               </div>
             </a>
